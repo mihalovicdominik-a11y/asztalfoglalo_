@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regisztráció – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-wrap">
+        <div class="auth-card wide">
+            <a href="index.html" class="auth-logo"><div class="logo-mark sm">P</div> PEAC</a>
+            <h1>Regisztráció</h1>
+            <p class="auth-sub">Hozza létre fiókját</p>
+            <form id="regForm">
+                <div class="fg-row">
+                    <div class="fg"><label>Vezetéknév *</label><input type="text" id="regLast" required></div>
+                    <div class="fg"><label>Keresztnév *</label><input type="text" id="regFirst" required></div>
+                </div>
+                <div class="fg"><label>E-mail *</label><input type="email" id="regEmail" required placeholder="pelda@email.hu"></div>
+                <div class="fg"><label>Telefon *</label><input type="tel" id="regPhone" required placeholder="+36 30 123 4567"></div>
+                <div class="fg-row">
+                    <div class="fg"><label>Jelszó *</label><input type="password" id="regPass" required minlength="6" placeholder="Min. 6 karakter"></div>
+                    <div class="fg"><label>Jelszó újra *</label><input type="password" id="regPass2" required></div>
+                </div>
+                <div class="fg">
+                    <label>Jogosultság *</label>
+                    <select id="regRole">
+                        <option value="external">Külső felhasználó</option>
+                        <option value="team">PEAC csapattag</option>
+                        <option value="student">PTE hallgató</option>
+                        <option value="employee">PTE dolgozó</option>
+                    </select>
+                </div>
+                <div class="fg-row">
+                    <div class="fg"><label>Számlázási név *</label><input type="text" id="regBillName" required></div>
+                    <div class="fg"><label>Számlázási cím *</label><input type="text" id="regBillAddr" required></div>
+                </div>
+                <div class="fg"><label>Adószám</label><input type="text" id="regTax" placeholder="Opcionális"></div>
+                <label class="check"><input type="checkbox" id="regTerms" required> Elfogadom az <a href="#">ÁSZF</a>-et *</label>
+                <div class="auth-err" id="regErr"></div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Regisztráció</button>
+            </form>
+            <p class="auth-link">Van fiókja? <a href="login.html">Belépés</a></p>
+            <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Főoldal</a>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilom – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+    <nav class="navbar navbar-solid" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><div class="logo-mark">P</div><div class="logo-text"><span class="logo-main">PEAC</span><span class="logo-sub">ASZTALITENISZ</span></div></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Főoldal</a></li>
+                <li><a href="foglalas.html" class="nav-link">Foglalás</a></li>
+                <li><a href="profil.html" class="nav-link active">Profilom</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="nav-user" id="navUser"><i class="fas fa-user-circle"></i> <span id="navName"></span></span>
+                <div class="hours-pill" id="hoursPill"><i class="fas fa-clock"></i> <span id="navHours">0</span> óra</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main class="app-main">
+        <div class="container">
+            <div class="profile-grid">
+                <aside class="profile-side">
+                    <div class="profile-avatar-box">
+                        <div class="avatar-circle"><i class="fas fa-user"></i></div>
+                        <h3 id="pName">-</h3>
+                        <span class="role-badge" id="pRole">-</span>
+                    </div>
+                    <nav class="side-nav">
+                        <a href="#" class="sn active" data-s="overview"><i class="fas fa-th-large"></i> Áttekintés</a>
+                        <a href="#" class="sn" data-s="bookings"><i class="fas fa-calendar-alt"></i> Foglalásaim</a>
+                        <a href="#" class="sn" data-s="packages"><i class="fas fa-box-open"></i> Csomagjaim</a>
+                        <a href="#" class="sn" data-s="settings"><i class="fas fa-cog"></i> Beállítások</a>
+                    </nav>
+                </aside>
+
+                <div class="profile-body">
+                    <!-- Áttekintés -->
+                    <section class="psec active" id="ps-overview">
+                        <h2>Áttekintés</h2>
+                        <div class="stat-row">
+                            <div class="stat-box"><div class="stat-num" id="sHours">0</div><div class="stat-lbl">Elérhető óra</div></div>
+                            <div class="stat-box"><div class="stat-num" id="sUpcoming">0</div><div class="stat-lbl">Közelgő foglalás</div></div>
+                            <div class="stat-box"><div class="stat-num" id="sTotal">0</div><div class="stat-lbl">Összes foglalás</div></div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-card-head"><h3>Aktív csomag</h3></div>
+                            <div class="p-card-body" id="activePkg"></div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-card-head"><h3>Közelgő foglalások</h3><a href="#" class="btn btn-sm btn-ghost" onclick="showSec('bookings')">Mind</a></div>
+                            <div class="p-card-body" id="upcomingList"></div>
+                        </div>
+                        <div class="quick-grid">
+                            <a href="foglalas.html" class="quick-btn"><i class="fas fa-calendar-plus"></i> Új foglalás</a>
+                            <a href="#" class="quick-btn" onclick="showSec('packages')"><i class="fas fa-shopping-cart"></i> Csomag vásárlás</a>
+                        </div>
+                    </section>
+
+                    <!-- Foglalásaim -->
+                    <section class="psec" id="ps-bookings">
+                        <h2>Foglalásaim</h2>
+                        <div class="filter-tabs">
+                            <button class="ft active" data-f="upcoming">Közelgő</button>
+                            <button class="ft" data-f="past">Korábbi</button>
+                            <button class="ft" data-f="cancelled">Lemondott</button>
+                        </div>
+                        <div id="bookingsList"></div>
+                    </section>
+
+                    <!-- Csomagjaim -->
+                    <section class="psec" id="ps-packages">
+                        <h2>Csomagjaim</h2>
+                        <div class="p-card" id="curPkgCard"></div>
+                        <h3 class="sub-title">Csomag vásárlása</h3>
+                        <div class="pkg-grid" id="pkgBuyGrid"></div>
+                        <h3 class="sub-title">Előzmények</h3>
+                        <div class="p-card"><div class="p-card-body"><table class="tbl"><thead><tr><th>Dátum</th><th>Csomag</th><th>Összeg</th><th>Státusz</th></tr></thead><tbody id="pkgHistory"></tbody></table></div></div>
+                    </section>
+
+                    <!-- Beállítások -->
+                    <section class="psec" id="ps-settings">
+                        <h2>Beállítások</h2>
+                        <div class="p-card">
+                            <div class="p-card-head"><h3>Személyes adatok</h3></div>
+                            <div class="p-card-body">
+                                <form id="settingsForm">
+                                    <div class="fg-row">
+                                        <div class="fg"><label>Vezetéknév</label><input type="text" id="sLast"></div>
+                                        <div class="fg"><label>Keresztnév</label><input type="text" id="sFirst"></div>
+                                    </div>
+                                    <div class="fg"><label>E-mail</label><input type="email" id="sEmail" disabled></div>
+                                    <div class="fg"><label>Telefon</label><input type="tel" id="sPhone"></div>
+                                    <div class="fg"><label>Jogosultság</label><input type="text" id="sRole" disabled></div>
+                                    <div class="fg-row">
+                                        <div class="fg"><label>Számlázási név</label><input type="text" id="sBillName"></div>
+                                        <div class="fg"><label>Számlázási cím</label><input type="text" id="sBillAddr"></div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Mentés</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="p-card">
+                            <div class="p-card-head"><h3>Jelszó módosítás</h3></div>
+                            <div class="p-card-body">
+                                <form id="passForm">
+                                    <div class="fg"><label>Jelenlegi jelszó</label><input type="password" id="curPass" required></div>
+                                    <div class="fg-row">
+                                        <div class="fg"><label>Új jelszó</label><input type="password" id="newPass" required minlength="6"></div>
+                                        <div class="fg"><label>Új jelszó újra</label><input type="password" id="newPass2" required></div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Módosítás</button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-bg" id="modifyModal"><div class="modal"><div class="modal-head"><h3>Foglalás módosítása</h3><button class="modal-x" onclick="closeM('modifyModal')">&times;</button></div><div class="modal-body" id="modifyBody"></div><div class="modal-foot" id="modifyFoot"></div></div></div>
+    <div class="modal-bg" id="cancelModal"><div class="modal"><div class="modal-head"><h3>Foglalás lemondása</h3><button class="modal-x" onclick="closeM('cancelModal')">&times;</button></div><div class="modal-body" id="cancelBody"></div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeM('cancelModal')">Mégsem</button><button class="btn btn-primary" id="confirmCancelBtn">Lemondás</button></div></div></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

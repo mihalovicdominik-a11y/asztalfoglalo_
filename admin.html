@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div class="admin-login" id="aLogin">
+        <div class="auth-card">
+            <div class="auth-logo"><div class="logo-mark sm">P</div> PEAC Admin</div>
+            <h1>Admin belépés</h1>
+            <form id="aLoginForm">
+                <div class="fg"><label>Felhasználónév</label><input type="text" id="aUser" required value="admin"></div>
+                <div class="fg"><label>Jelszó</label><input type="password" id="aPass" required></div>
+                <div class="auth-err" id="aLoginErr"></div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Belépés</button>
+            </form>
+            <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Főoldal</a>
+        </div>
+    </div>
+
+    <div class="admin-shell" id="aShell" style="display:none">
+        <aside class="admin-side" id="aSide">
+            <div class="aside-head"><div class="logo-mark sm">P</div><span>PEAC Admin</span></div>
+            <nav class="aside-nav">
+                <a href="#" class="an active" data-s="dash"><i class="fas fa-th-large"></i> Irányítópult</a>
+                <a href="#" class="an" data-s="bookings"><i class="fas fa-calendar-alt"></i> Foglalások</a>
+                <a href="#" class="an" data-s="tables"><i class="fas fa-table-tennis-paddle-ball"></i> Asztalok</a>
+                <a href="#" class="an" data-s="blocks"><i class="fas fa-ban"></i> Letiltások</a>
+                <a href="#" class="an" data-s="events"><i class="fas fa-trophy"></i> Események</a>
+                <a href="#" class="an" data-s="users"><i class="fas fa-users"></i> Felhasználók</a>
+                <a href="#" class="an" data-s="packages"><i class="fas fa-box-open"></i> Csomagok</a>
+                <a href="#" class="an" data-s="stats"><i class="fas fa-chart-bar"></i> Statisztikák</a>
+                <a href="#" class="an" data-s="settings"><i class="fas fa-cog"></i> Beállítások</a>
+            </nav>
+            <div class="aside-foot"><button class="an" id="aLogout"><i class="fas fa-sign-out-alt"></i> Kilépés</button></div>
+        </aside>
+
+        <main class="admin-content">
+            <header class="admin-bar">
+                <button class="mob-toggle" id="mobToggle"><i class="fas fa-bars"></i></button>
+                <h1 id="aTitle">Irányítópult</h1>
+                <span class="admin-badge"><i class="fas fa-shield-alt"></i> Admin</span>
+            </header>
+
+            <section class="asec active" id="as-dash">
+                <div class="stat-row-4">
+                    <div class="stat-card"><i class="fas fa-calendar-check"></i><div><strong id="dBookings">0</strong><span>Mai foglalás</span></div></div>
+                    <div class="stat-card"><i class="fas fa-money-bill-wave"></i><div><strong id="dRevenue">0 Ft</strong><span>Mai bevétel</span></div></div>
+                    <div class="stat-card"><i class="fas fa-table-tennis-paddle-ball"></i><div><strong id="dTables">8</strong><span>Szabad asztal</span></div></div>
+                    <div class="stat-card"><i class="fas fa-users"></i><div><strong id="dUsers">0</strong><span>Felhasználó</span></div></div>
+                </div>
+                <div class="dash-grid">
+                    <div class="a-card"><div class="a-card-h"><h3>Legutóbbi foglalások</h3></div><div class="a-card-b"><table class="tbl"><thead><tr><th>ID</th><th>Név</th><th>Asztal</th><th>Dátum</th><th>Idő</th><th>Státusz</th><th></th></tr></thead><tbody id="dRecent"></tbody></table></div></div>
+                    <div class="a-card"><div class="a-card-h"><h3>Teremkép</h3></div><div class="a-card-b"><div class="room-view" id="dRoom"></div></div></div>
+                </div>
+            </section>
+
+            <section class="asec" id="as-bookings">
+                <div class="a-toolbar">
+                    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" placeholder="Keresés..." id="bSearch"></div>
+                    <select id="bFilter"><option value="all">Összes</option><option value="pending">Függőben</option><option value="confirmed">Elfogadott</option><option value="rejected">Elutasított</option><option value="cancelled">Lemondott</option></select>
+                    <input type="date" id="bDateFilter">
+                </div>
+                <div class="a-card"><table class="tbl"><thead><tr><th>ID</th><th>Név</th><th>E-mail</th><th>Asztal</th><th>Dátum</th><th>Idő</th><th>Típus</th><th>Összeg</th><th>Státusz</th><th>Műveletek</th></tr></thead><tbody id="aBookings"></tbody></table></div>
+            </section>
+
+            <section class="asec" id="as-tables">
+                <div class="a-card"><div class="a-card-h"><h3>Asztalok kezelése</h3></div><div class="a-card-b">
+                    <div class="admin-room" id="aTablesGrid"></div>
+                    <h4 class="mt-20">Foglaltság beállítása</h4>
+                    <form class="inline-form" id="occForm">
+                        <select id="occTable"><option value="1">1. asztal</option><option value="2">2. asztal</option><option value="3">3. asztal</option><option value="4">4. asztal</option><option value="5">5. asztal</option><option value="6">6. asztal</option><option value="7">7. asztal</option><option value="8">8. asztal</option></select>
+                        <select id="occStatus"><option value="available">Szabad</option><option value="occupied">Foglalt</option><option value="maintenance">Karbantartás</option></select>
+                        <input type="text" id="occNote" placeholder="Megjegyzés">
+                        <button type="submit" class="btn btn-primary btn-sm">Mentés</button>
+                    </form>
+                </div></div>
+            </section>
+
+            <section class="asec" id="as-blocks">
+                <div class="a-card"><div class="a-card-h"><h3>Letiltások</h3></div><div class="a-card-b">
+                    <form class="block-form" id="blockForm">
+                        <div class="fg-row"><div class="fg"><label>Asztal</label><select id="blkTable"><option value="all">Összes</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div><div class="fg"><label>Dátum</label><input type="date" id="blkDate" required></div></div>
+                        <div class="fg-row"><div class="fg"><label>Kezdés</label><input type="time" id="blkStart" required></div><div class="fg"><label>Vége</label><input type="time" id="blkEnd" required></div></div>
+                        <div class="fg-row"><div class="fg"><label>Indok</label><select id="blkReason"><option>Edzés</option><option>Mérkőzés</option><option>Verseny</option><option>Karbantartás</option><option>Egyetemi</option><option>Ingyenes sáv</option><option>Egyéb</option></select></div><div class="fg"><label>Megjegyzés</label><input type="text" id="blkNote"></div></div>
+                        <label class="check"><input type="checkbox" id="blkRecur"> Hetente ismétlődő</label>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Hozzáadás</button>
+                    </form>
+                    <h4 class="mt-20">Aktív letiltások</h4>
+                    <table class="tbl"><thead><tr><th>Asztal</th><th>Dátum</th><th>Idő</th><th>Indok</th><th>Jegyzet</th><th>Ism.</th><th></th></tr></thead><tbody id="blkList"></tbody></table>
+                </div></div>
+            </section>
+
+            <section class="asec" id="as-events">
+                <div class="a-card"><div class="a-card-h"><h3>Események</h3></div><div class="a-card-b">
+                    <form class="block-form" id="eventForm">
+                        <div class="fg-row"><div class="fg"><label>Név *</label><input type="text" id="evName" required></div><div class="fg"><label>Kategória</label><select id="evCat"><option value="university">Egyetemi</option><option value="city">Városi</option><option value="county">Megyei</option><option value="national">MEFOB</option><option value="college">Kollégiumi</option><option value="open">Nyílt</option><option value="olympiad">Diákolimpia</option></select></div></div>
+                        <div class="fg-row"><div class="fg"><label>Dátum *</label><input type="date" id="evDate" required></div><div class="fg"><label>Időpont</label><input type="text" id="evTime" placeholder="09:00-17:00"></div></div>
+                        <div class="fg"><label>Leírás</label><textarea id="evDesc" rows="2"></textarea></div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Hozzáadás</button>
+                    </form>
+                    <h4 class="mt-20">Események</h4>
+                    <table class="tbl"><thead><tr><th>Dátum</th><th>Név</th><th>Kategória</th><th>Idő</th><th></th></tr></thead><tbody id="evList"></tbody></table>
+                </div></div>
+            </section>
+
+            <section class="asec" id="as-users">
+                <div class="a-toolbar"><div class="search-wrap"><i class="fas fa-search"></i><input type="text" placeholder="Keresés..." id="uSearch"></div></div>
+                <div class="a-card"><table class="tbl"><thead><tr><th>Név</th><th>E-mail</th><th>Jogosultság</th><th>Csomag</th><th>Órák</th><th>Foglalások</th><th>Igazolt</th><th></th></tr></thead><tbody id="uList"></tbody></table></div>
+            </section>
+
+            <section class="asec" id="as-packages">
+                <div class="a-card"><div class="a-card-h"><h3>Csomag beállítások</h3></div><div class="a-card-b">
+                    <div class="pkg-admin-grid" id="pkgAdminGrid"></div>
+                    <h4 class="mt-20">Vásárlások</h4>
+                    <table class="tbl"><thead><tr><th>Dátum</th><th>Felhasználó</th><th>Csomag</th><th>Összeg</th></tr></thead><tbody id="pkgPurchases"></tbody></table>
+                </div></div>
+            </section>
+
+            <section class="asec" id="as-stats">
+                <div class="stat-row-4">
+                    <div class="stat-card"><i class="fas fa-calendar"></i><div><strong id="stMonth">0</strong><span>Havi foglalás</span></div></div>
+                    <div class="stat-card"><i class="fas fa-coins"></i><div><strong id="stRev">0 Ft</strong><span>Havi bevétel</span></div></div>
+                    <div class="stat-card"><i class="fas fa-percentage"></i><div><strong id="stOcc">0%</strong><span>Kihasználtság</span></div></div>
+                    <div class="stat-card"><i class="fas fa-box"></i><div><strong id="stPkg">0</strong><span>Aktív csomag</span></div></div>
+                </div>
+                <div class="a-card"><div class="a-card-h"><h3>Heti foglalások</h3></div><div class="a-card-b"><div class="chart-bars" id="chartBars"></div></div></div>
+            </section>
+
+            <section class="asec" id="as-settings">
+                <div class="settings-2col">
+                    <div class="a-card"><div class="a-card-h"><h3>E-mail értesítések</h3></div><div class="a-card-b">
+                        <div class="fg"><label>Admin e-mail</label><input type="email" value="mihalovic.dominik@gmail.com" id="setAdminEmail"></div>
+                        <label class="check"><input type="checkbox" checked> Új foglalásról értesítés</label>
+                        <label class="check"><input type="checkbox" checked> Lemondásról értesítés</label>
+                        <label class="check"><input type="checkbox" checked> Új regisztrációról értesítés</label>
+                        <button class="btn btn-primary mt-10" onclick="toast('Mentve!')"><i class="fas fa-save"></i> Mentés</button>
+                    </div></div>
+                    <div class="a-card"><div class="a-card-h"><h3>Árazás</h3></div><div class="a-card-b">
+                        <div class="fg"><label>Alap óradíj – Külső (Ft)</label><input type="number" value="1500" id="setBaseExt"></div>
+                        <div class="fg"><label>Alap óradíj – Csapattag (Ft)</label><input type="number" value="800" id="setBaseTeam"></div>
+                        <div class="fg"><label>Ütőbérlés (Ft)</label><input type="number" value="500"></div>
+                        <div class="fg"><label>Labda (Ft)</label><input type="number" value="300"></div>
+                        <button class="btn btn-primary mt-10" onclick="toast('Mentve!')"><i class="fas fa-save"></i> Mentés</button>
+                    </div></div>
+                    <div class="a-card"><div class="a-card-h"><h3>Számlázz.hu</h3></div><div class="a-card-b">
+                        <div class="fg"><label>API kulcs</label><input type="password" value="••••••"></div>
+                        <label class="check"><input type="checkbox" checked> Automatikus számla</label>
+                        <button class="btn btn-primary mt-10" onclick="toast('Mentve!')"><i class="fas fa-save"></i> Mentés</button>
+                    </div></div>
+                    <div class="a-card"><div class="a-card-h"><h3>Fizetés</h3></div><div class="a-card-b">
+                        <div class="fg"><label>Szolgáltató</label><select><option>SimplePay</option><option>Barion</option><option>Stripe</option></select></div>
+                        <label class="check"><input type="checkbox" checked> Teszt mód</label>
+                        <button class="btn btn-primary mt-10" onclick="toast('Mentve!')"><i class="fas fa-save"></i> Mentés</button>
+                    </div></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-bg" id="adminModal"><div class="modal"><div class="modal-head"><h3 id="amTitle"></h3><button class="modal-x" onclick="closeM('adminModal')">&times;</button></div><div class="modal-body" id="amBody"></div><div class="modal-foot" id="amFoot"></div></div></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

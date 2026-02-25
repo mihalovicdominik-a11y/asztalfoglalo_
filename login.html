@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belépés – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <a href="index.html" class="auth-logo"><div class="logo-mark sm">P</div> PEAC</a>
+            <h1>Belépés</h1>
+            <p class="auth-sub">Jelentkezzen be a foglaláshoz</p>
+            <form id="loginForm">
+                <div class="fg"><label>E-mail</label><input type="email" id="loginEmail" required placeholder="pelda@email.hu"></div>
+                <div class="fg"><label>Jelszó</label><input type="password" id="loginPass" required placeholder="••••••••"></div>
+                <div class="auth-err" id="loginErr"></div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Belépés</button>
+            </form>
+            <p class="auth-link">Nincs fiókja? <a href="register.html">Regisztráció</a></p>
+            <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Főoldal</a>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

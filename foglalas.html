@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foglalás – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="app-body">
+    <nav class="navbar navbar-solid" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><div class="logo-mark">P</div><div class="logo-text"><span class="logo-main">PEAC</span><span class="logo-sub">ASZTALITENISZ</span></div></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Főoldal</a></li>
+                <li><a href="profil.html" class="nav-link">Profilom</a></li>
+                <li><a href="foglalas.html" class="nav-link active">Foglalás</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="nav-user" id="navUser"><i class="fas fa-user-circle"></i> <span id="bNavName"></span></span>
+                <div class="hours-pill" id="bHoursPill"><i class="fas fa-clock"></i> <span id="bNavHours">0</span> óra</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main class="app-main">
+        <div class="container">
+            <div class="booking-head">
+                <h1>Asztalfoglalás</h1>
+                <p>Válassza ki a dátumot, asztalt és időpontot</p>
+                <div class="balance-row" id="balanceRow">
+                    <div class="bal-item"><i class="fas fa-clock"></i> Elérhető: <strong id="bRemHours">0</strong> óra</div>
+                </div>
+            </div>
+
+            <div class="steps-bar">
+                <div class="step active" data-step="1"><div class="step-n">1</div><span>Dátum & Asztal</span></div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2"><div class="step-n">2</div><span>Időpont</span></div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3"><div class="step-n">3</div><span>Összegzés</span></div>
+            </div>
+
+            <div class="book-box">
+                <div class="bstep active" id="bstep1">
+                    <div class="book-grid">
+                        <div>
+                            <h3>Dátum</h3>
+                            <div class="cal-wrap">
+                                <div class="cal-nav"><button class="cal-btn" id="calPrev"><i class="fas fa-chevron-left"></i></button><span id="calTitle"></span><button class="cal-btn" id="calNext"><i class="fas fa-chevron-right"></i></button></div>
+                                <div class="cal-hdr"><span>H</span><span>K</span><span>Sz</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
+                                <div class="cal-grid" id="calGrid"></div>
+                            </div>
+                            <div class="sel-date" id="selDate"><i class="fas fa-info-circle"></i> Válasszon dátumot</div>
+                        </div>
+                        <div>
+                            <h3>Asztal</h3>
+                            <div class="room-box">
+                                <div class="room-label top"><i class="fas fa-door-open"></i> Bejárat</div>
+                                <div class="room-grid" id="roomGrid"></div>
+                                <div class="room-label bot"><i class="fas fa-box"></i> Szertár</div>
+                            </div>
+                            <div class="legend-row">
+                                <span><i class="leg-dot free"></i> Szabad</span>
+                                <span><i class="leg-dot sel"></i> Kiválasztott</span>
+                                <span><i class="leg-dot occ"></i> Foglalt</span>
+                                <span><i class="leg-dot blk"></i> Zárt</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-btns"><div></div><button class="btn btn-primary btn-lg" id="toS2" disabled>Tovább <i class="fas fa-arrow-right"></i></button></div>
+                </div>
+
+                <div class="bstep" id="bstep2">
+                    <h3>Időpont</h3>
+                    <div class="dur-sel"><label>Időtartam:</label><div class="dur-btns"><button class="dur active" data-d="1">1 óra</button><button class="dur" data-d="2">2 óra</button><button class="dur" data-d="3">3 óra</button></div></div>
+                    <div class="slots-box">
+                        <div class="slots-head"><span id="slotDate"></span><span id="slotTable"></span></div>
+                        <div class="slots-grid" id="slotsGrid"></div>
+                    </div>
+                    <div class="step-btns"><button class="btn btn-ghost btn-lg" id="backS1"><i class="fas fa-arrow-left"></i> Vissza</button><button class="btn btn-primary btn-lg" id="toS3" disabled>Tovább <i class="fas fa-arrow-right"></i></button></div>
+                </div>
+
+                <div class="bstep" id="bstep3">
+                    <h3>Összegzés</h3>
+                    <div class="summary-wrap">
+                        <div class="sum-section"><h4>Foglalás</h4><div class="sum-grid" id="sumDetails"></div></div>
+                        <div class="sum-section"><h4>Fizetés</h4><div id="payChoice"></div></div>
+                        <div class="sum-section sum-total"><h4>Összeg</h4><div id="sumPrice"></div></div>
+                    </div>
+                    <label class="check"><input type="checkbox" id="addPaddle"> Ütőbérlés (+500 Ft)</label>
+                    <label class="check"><input type="checkbox" id="addBalls"> Labda 3db (+300 Ft)</label>
+                    <div class="step-btns"><button class="btn btn-ghost btn-lg" id="backS2"><i class="fas fa-arrow-left"></i> Vissza</button><button class="btn btn-primary btn-lg" id="confirmBtn"><i class="fas fa-check"></i> Foglalás</button></div>
+                </div>
+
+                <div class="bstep" id="bstepOk" style="display:none">
+                    <div class="success-box">
+                        <div class="success-ico"><i class="fas fa-check-circle"></i></div>
+                        <h2>Sikeres foglalás!</h2>
+                        <p>Visszaigazolást küldtünk az e-mail címére.</p>
+                        <div class="success-id">Azonosító: <strong id="bookId"></strong></div>
+                        <div class="success-btns">
+                            <a href="profil.html" class="btn btn-primary btn-lg">Profilom</a>
+                            <a href="foglalas.html" class="btn btn-ghost btn-lg">Új foglalás</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

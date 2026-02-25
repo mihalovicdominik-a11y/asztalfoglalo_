@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-mail megerősítés – PEAC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <a href="index.html" class="auth-logo"><div class="logo-mark sm">P</div> PEAC</a>
+            <div class="verify-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h1>E-mail megerősítés</h1>
+            <p class="auth-sub" id="verifyMsg">Kérjük, erősítse meg e-mail címét a regisztráció befejezéséhez.</p>
+            <div class="verify-code-wrap">
+                <div class="fg"><label>Megerősítő kód</label><input type="text" id="verifyCode" placeholder="6 jegyű kód" maxlength="6"></div>
+                <button class="btn btn-primary btn-block btn-lg" id="verifyBtn" onclick="verifyEmail()">Megerősítés</button>
+            </div>
+            <div class="auth-err" id="verifyErr"></div>
+            <p class="auth-link">Nem kapta meg? <a href="#" onclick="resendCode()">Újraküldés</a></p>
+            <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Főoldal</a>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+</body>
+</html>

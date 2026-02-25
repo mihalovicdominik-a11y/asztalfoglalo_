@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAC Asztalitenisz – Teremfoglaló</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-mark">P</div>
+                <div class="logo-text">
+                    <span class="logo-main">PEAC</span>
+                    <span class="logo-sub">ASZTALITENISZ</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link">Főoldal</a></li>
+                <li><a href="#schedule" class="nav-link">Nyitvatartás</a></li>
+                <li><a href="#pricing" class="nav-link">Árak</a></li>
+                <li><a href="#events" class="nav-link">Események</a></li>
+                <li><a href="#contact" class="nav-link">Kapcsolat</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginBtn">Belépés</a>
+                <a href="register.html" class="btn btn-primary btn-sm" id="navRegBtn">Regisztráció</a>
+                <!-- Bejelentkezett -->
+                <a href="profil.html" class="btn btn-ghost btn-sm nav-auth-btn" id="navProfileBtn" style="display:none">
+                    <i class="fas fa-user"></i> <span id="navUserName"></span>
+                </a>
+                <a href="foglalas.html" class="btn btn-primary btn-sm nav-auth-btn" id="navBookBtn" style="display:none">Foglalás</a>
+                <button class="btn btn-ghost btn-sm nav-auth-btn" id="navLogoutBtn" style="display:none" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-tag">PTE · Pécsi Tudományegyetem</span>
+                <h1>
+                    <span>PEAC</span>
+                    <span class="hero-light">Asztalitenisz</span>
+                    <span>Teremfoglaló</span>
+                </h1>
+                <p>Online asztalfoglalás, csomagok, automatikus számlázás. Regisztráljon és foglaljon egyszerűen!</p>
+                <div class="hero-btns">
+                    <a href="register.html" class="btn btn-white btn-lg" id="heroRegBtn">
+                        <i class="fas fa-user-plus"></i> Regisztráció
+                    </a>
+                    <a href="#schedule" class="btn btn-outline-white btn-lg">Nyitvatartás</a>
+                </div>
+                <div class="hero-numbers">
+                    <div><strong>8</strong><span>asztal</span></div>
+                    <div><strong>6</strong><span>nap/hét</span></div>
+                    <div><strong>14</strong><span>óra/nap</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-head"><span class="tag">Szolgáltatások</span><h2>Miért válasszon minket?</h2></div>
+            <div class="grid-3">
+                <div class="card"><div class="card-icon"><i class="fas fa-laptop"></i></div><h3>Online foglalás</h3><p>Néhány kattintással, bármilyen eszközről.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-credit-card"></i></div><h3>Online fizetés</h3><p>Biztonságos bankkártyás fizetés.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-file-invoice"></i></div><h3>Automatikus számla</h3><p>Számlázz.hu integráció.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-box-open"></i></div><h3>Óracsomagok</h3><p>Kedvezményes csomagok, rugalmas felhasználás.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-users"></i></div><h3>Csapat kedvezmény</h3><p>PEAC csapattagoknak kedvezményes árak.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-trophy"></i></div><h3>Versenyek</h3><p>Egyetemi, városi, megyei versenyek.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="schedule">
+        <div class="container">
+            <div class="section-head"><span class="tag">Nyitvatartás</span><h2>Időbeosztás</h2><p>Heti 6 nap, minimum napi 8 óra.</p></div>
+            <div class="schedule-tabs">
+                <button class="sch-tab active" data-tab="weekday">Hétköznap</button>
+                <button class="sch-tab" data-tab="weekend">Hétvége</button>
+            </div>
+            <div class="sch-panel active" id="tab-weekday">
+                <div class="tl">
+                    <div class="tl-item free"><div class="tl-time">07:30–09:00</div><div class="tl-body"><span class="tl-badge free">Foglalható</span><h4>Szabad idősáv – Hallgatói óra</h4></div></div>
+                    <div class="tl-item partial"><div class="tl-time">09:00–12:00</div><div class="tl-body"><span class="tl-badge partial">Részben</span><h4>Szakosztályi edzés + tömegsport</h4></div></div>
+                    <div class="tl-item free"><div class="tl-time">12:00–14:30</div><div class="tl-body"><span class="tl-badge free">Foglalható</span><h4>Szabad idősáv</h4></div></div>
+                    <div class="tl-item closed"><div class="tl-time">14:30–16:30</div><div class="tl-body"><span class="tl-badge closed">Edzés</span><h4>Kezdő edzés 6–12 éves</h4></div></div>
+                    <div class="tl-item partial"><div class="tl-time">16:30–19:30</div><div class="tl-body"><span class="tl-badge partial">Részben</span><h4>Vegyes edzés + tömegsport</h4></div></div>
+                    <div class="tl-item free"><div class="tl-time">19:30–21:30</div><div class="tl-body"><span class="tl-badge free">Foglalható</span><h4>Asztalfoglalás</h4></div></div>
+                </div>
+            </div>
+            <div class="sch-panel" id="tab-weekend">
+                <div class="grid-3">
+                    <div class="card"><h3>🏆 Bajnoki mérkőzések</h3><p>Sorsolás szerinti lejátszás.</p></div>
+                    <div class="card card-highlight"><h3>📅 Szabad sávban foglalás</h3><p>Egész hétvégére.</p></div>
+                    <div class="card"><h3>🎁 Ingyenes – 3 óra</h3><p>Diákok, nyugdíjasok, fogyatékkal élők, egyetemi polgárok.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">Árak & Csomagok</span>
+                <h2>Válassza ki a megfelelő csomagot</h2>
+                <p>PEAC csapattagoknak kedvezményes árak!</p>
+            </div>
+            <div class="pricing-toggle">
+                <button class="pt-btn active" data-role="external">Külső</button>
+                <button class="pt-btn" data-role="team">PEAC csapattag</button>
+            </div>
+            <div class="grid-4" id="pricingGrid">
+                <!-- JS tölti -->
+            </div>
+            <div class="extras-box">
+                <h3><i class="fas fa-plus-circle"></i> Kiegészítők</h3>
+                <div class="extras-row">
+                    <div class="extra"><i class="fas fa-table-tennis-paddle-ball"></i><span>Ütőbérlés</span><strong>500 Ft</strong></div>
+                    <div class="extra"><i class="fas fa-circle"></i><span>Labda (3 db)</span><strong>300 Ft</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="events">
+        <div class="container">
+            <div class="section-head"><span class="tag">Események</span><h2>Közelgő versenyek</h2></div>
+            <div class="grid-2" id="eventsGrid"></div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="free">
+        <div class="container">
+            <div class="section-head"><span class="tag light">Közösség</span><h2>Ingyenes lehetőségek</h2></div>
+            <div class="grid-4">
+                <div class="card-dark"><i class="fas fa-graduation-cap"></i><h3>Egyetemi polgárok</h3><p>Hétvégén 3 óra ingyenes.</p></div>
+                <div class="card-dark"><i class="fas fa-school"></i><h3>Iskoláskorúak</h3><p>Hétköznap 12–15h ingyenes.</p></div>
+                <div class="card-dark"><i class="fas fa-heart"></i><h3>Nyugdíjasok</h3><p>Hétvégén 3 óra ingyenes.</p></div>
+                <div class="card-dark"><i class="fas fa-wheelchair"></i><h3>Fogyatékkal élők</h3><p>Hétvégén 3 óra ingyenes.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-head"><span class="tag">Kapcsolat</span><h2>Kérdése van?</h2></div>
+            <div class="grid-2">
+                <div class="contact-info">
+                    <div class="ci"><i class="fas fa-map-marker-alt"></i><div><strong>Cím</strong><p>7622 Pécs, Universitas u.</p></div></div>
+                    <div class="ci"><i class="fas fa-phone"></i><div><strong>Telefon</strong><p>+36 72 XXX XXXX</p></div></div>
+                    <div class="ci"><i class="fas fa-envelope"></i><div><strong>E-mail</strong><p>asztalitenisz@peac.hu</p></div></div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="fg"><label>Név</label><input type="text" required placeholder="Az Ön neve"></div>
+                    <div class="fg"><label>E-mail</label><input type="email" required placeholder="pelda@email.hu"></div>
+                    <div class="fg"><label>Üzenet</label><textarea rows="4" required placeholder="Írja le kérdését..."></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-block">Küldés</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand"><div class="logo-mark">P</div><span>PEAC Asztalitenisz</span></div>
+                <div class="footer-links">
+                    <a href="#schedule">Nyitvatartás</a>
+                    <a href="#pricing">Árak</a>
+                    <a href="#contact">Kapcsolat</a>
+                    <a href="https://pte.hu" target="_blank">PTE</a>
+                </div>
+                <p class="footer-copy">&copy; 2025 PEAC Asztalitenisz</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
